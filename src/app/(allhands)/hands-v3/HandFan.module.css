@@ -1,0 +1,118 @@
+/* Only the transparent figure and its hands. The existing scene sizes this slot. */
+.fan {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 950 / 2510;
+  container-type: inline-size;
+  isolation: isolate;
+  pointer-events: none;
+}
+.fan[data-concealed] { visibility: hidden; }
+.fan picture, .fan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.person { position: relative; }
+.card {
+  position: absolute;
+  top: 13.1%;
+  left: 49.75%;
+  width: 46%;
+  transform: translate(-50%,-50%);
+  color: #0e120e;
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: none;
+}
+.card > b, .card > span { display: block; width: max-content; }
+.card > b {
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  line-height: 0.91;
+  letter-spacing: -0.035em;
+}
+.card > span {
+  margin-top: 1.15cqw;
+  font-weight: 600;
+  font-size: 5.35cqw;
+  letter-spacing: -0.04em;
+}
+.fan .arm {
+  position: absolute;
+  left: 50%;
+  top: calc(34% + var(--ah-level) * 3.6%);
+  width: min(25vw, 32svh, 114cqw);
+  display: block;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  border: none;
+  appearance: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  font: inherit;
+  color: inherit;
+  transform-origin: 0 50%;
+  transform: translateY(-50%) scaleX(var(--ah-side)) rotate(var(--ah-angle)) scale(var(--ah-reach,1));
+  transition: none;
+  opacity: 1;
+}
+.arm:enabled {
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.arm:disabled { pointer-events: none; }
+.arm:focus-visible { outline: 2px dashed currentColor; outline-offset: 3px; }
+.arm picture { transform-origin: 9% 55%; transform: translateY(-8%); }
+@media (prefers-reduced-motion: no-preference) {
+  .arm[data-wave] picture { animation: toolWave 0.9s ease-in-out both; }
+}
+@keyframes toolWave {
+  0%, 100% { rotate: 0deg; }
+  21% { rotate: calc(-6deg * var(--ah-side)); }
+  46% { rotate: calc(5deg * var(--ah-side)); }
+  69% { rotate: calc(-3deg * var(--ah-side)); }
+  85% { rotate: calc(1.3deg * var(--ah-side)); }
+}
+.label {
+  position: absolute;
+  top: 50%;
+  left: 106%;
+  white-space: nowrap;
+  opacity: var(--ah-label,1);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(calc(-1 * var(--ah-angle))) scaleX(var(--ah-side))
+    translate(calc((var(--ah-side) - 1) * 50%), max(0px, var(--ah-level) * -4svh));
+}
+.fan .label > * {
+  background: transparent;
+  color: white;
+  transition: background-color 0.2s, color 0.2s;
+}
+.fan .arm:is(:hover, :focus-visible) .label > * {
+  background: white;
+  color: var(--ink);
+}
+@media (orientation: portrait) {
+  .fan .arm {
+    width: min(42vw, 23svh, 101.5cqw);
+    top: calc(31% + var(--ah-level) * 6%);
+  }
+  .label {
+    left: calc(76% + max(0%, var(--ah-level) * 8%));
+    top: 122%;
+    transform-origin: 0 0;
+    transform: rotate(calc(-1 * var(--ah-angle))) scaleX(var(--ah-side)) translateX(-50%);
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Parcel Press</title>
+<link rel="stylesheet" href="art.css">
+<style>
+body{--royal:#2435bc;--paper:#fff6e3;background:var(--paper);color:var(--royal);font-weight:620;letter-spacing:-.03em}
+header{height:124px;border-bottom:2px solid currentColor}
+.brand,h1,.card b{font-family:Fraunces;font-weight:840}
+.brand{font-size:41px;letter-spacing:-.038em}
+nav{font-size:22px;gap:40px}
+.pill{border:2px solid currentColor}
+main{position:absolute;top:244px;left:62px}
+h1{font-size:113px;letter-spacing:-.038em;line-height:1;margin-left:-7px}
+p{font-size:27px;font-weight:505;line-height:1.35;margin:33px 0 36px}
+main .pill{color:var(--paper);background:var(--royal);padding:21px 36px;display:inline-flex;font-size:25px;border:0}
+.card{position:absolute;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:18px 22px;box-shadow:0 2px 3px #241b1090,2px 9px 12px #39230436,7px 30px 25px #633f1919}
+.card small{font-size:15px;letter-spacing:.035em}
+.blue{top:235px;left:737px;transform:rotate(-13deg);width:343px;height:471px;background:var(--royal);color:#89cbff}
+.blue b{font-size:85px;line-height:1;letter-spacing:-.09em}
+.blue svg{margin-left:-72px}
+.orange{top:222px;left:921px;transform:rotate(12deg);width:305px;height:453px;background:#ff4e28;color:#6b141e}
+.orange span{font-size:87px;letter-spacing:-.08em;font-weight:950;line-height:1.05}
+.orange svg{margin:0 -80px}
+.pink{top:297px;left:797px;transform:rotate(-4deg);width:336px;height:467px;background:#ffbbd3;color:#b31027}
+.pink b{font-size:87px;letter-spacing:-.045em;line-height:.9;align-self:center}
+.pink .split{border-top:2px solid;margin-top:8px;padding-top:10px}
+.badge{position:absolute;top:559px;left:1064px;transform:rotate(14deg);filter:drop-shadow(2px 2px 1.5px #4c331c40)}
+footer{height:94px;border-top:2px solid currentColor}
+footer div{display:flex;align-items:center;gap:18px;font-size:22px}
+</style>
+<body>
+<header>
+<div class="brand">
+  <svg width="51" height="51" viewBox="0 0 51 51" fill="none" stroke="currentColor" stroke-width="3">
+    <g transform="rotate(-10 25 25)"><path d="M5 8H40V37H5Z M5 8l17.5 15L40 8M5 37l13-18m9 0l13 18"/></g><path d="M46 9V43H11"/>
+  </svg>Parcel Press
+</div>
+<nav><span>Shop</span><span>Custom prints</span><span>Our studio</span></nav>
+<div class="pill">Bag (0)</div>
+</header>
+<main>
+<h1>Good ink.<br>Real paper.</h1>
+<p>Made-to-order stationery and prints,<br>from our little studio in Portland.</p>
+<div class="pill">Shop the prints</div>
+</main>
+<div class="card blue">
+  <b>Ripple</b>
+  <svg width="410" height="313" viewBox="0 0 410 313">
+    <g id="ripples" fill="none" stroke="currentColor" stroke-width="6"></g>
+  </svg>
+  <small>MAR / 25 &nbsp; &nbsp; &nbsp; PACIFIC</small>
+</div>
+<div class="card orange">
+  <div class="split"><small>PUBLIC SERIES</small><small>NO. 08</small></div>
+  <span>Form</span>
+  <svg width="440" height="275" viewBox="0 0 440 275">
+    <g id="folds" fill="currentColor"></g>
+  </svg>
+  <small style="align-self:end">PRINTED IN OR</small>
+</div>
+<div class="card pink">
+  <b>Bloom</b>
+  <svg width="292" height="302" viewBox="-146 -151 292 302">
+    <g id="flower" fill="currentColor"></g>
+    <circle r="47" fill="#ffdb3a"/>
+    <g fill="#7f1918"><ellipse rx="4" ry="11" cx="-15" cy="-6"/><ellipse rx="4" ry="11" cx="15" cy="-6"/></g>
+    <path d="M-21 11Q0 41 21 11" fill="none" stroke="#7f1918" stroke-linecap="round" stroke-width="4"/>
+  </svg>
+  <div class="split"><small>Spring issue</small><small>PO Box 37</small></div>
+</div>
+<svg class="badge" width="151" height="151" viewBox="-75 -75 150 150">
+  <path id="burst" fill="#ffe448"/>
+  <g fill="currentColor" font-family="DM" font-weight="850" font-size="24" text-anchor="middle" letter-spacing="-1"><text y="-7">FROM</text><text font-size="38" y="28">$12</text></g>
+</svg>
+<footer>
+  <div><svg width="33" height="33" viewBox="0 0 33 33" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 16C4 3 19 3 30 3C30 17 26 33 9 28L3 25ZM3 31L22 12"/></svg>Recycled paper</div>
+  <div><svg width="33" height="33" viewBox="0 0 33 33" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 2Q5 16 5 21a11 10 0 1 0 22 0Q27 16 16 2ZM11 21q0 4 5 4"/></svg>Soy-based inks</div>
+  <div><svg width="39" height="33" viewBox="0 0 39 33" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 25V5H24V25H14M24 13H31L37 19V25H35"/><circle cx="10" cy="25" r="4"/><circle cx="30" cy="25" r="4"/></svg>Ships in 3–5 days</div>
+</footer>
+<script src="art.js"></script>
+<script>
+document.getElementById('ripples').innerHTML=Array.from({length:24},(_,i)=>'<ellipse rx="'+(i*9)+'" ry="'+(i*6.2)+'" cx="212" cy="157"/>').join('')
+document.getElementById('folds').innerHTML=Array.from({length:11},(_,i)=>'<ellipse rx="136" ry="22" cx="220" cy="137" transform="rotate('+i*180/11+' 220 137)"/>').join('')
+document.getElementById('flower').innerHTML=Array.from({length:12},(_,i)=>'<ellipse rx="29" ry="'+(62+random()*5)+'" cy="-80" transform="rotate('+i*30+')"/>').join('')
+document.getElementById('burst').setAttribute('d','M'+Array.from({length:34},(_,i)=>{
+ const t=i*Math.PI/17,r=i%2?62:75
+ return [r*Math.cos(t),r*Math.sin(t)].join(' ')
+}).join('L')+'Z')
+paper(.038)
+</script>
+</body></html>

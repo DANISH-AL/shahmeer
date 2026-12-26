@@ -1,0 +1,144 @@
+@import "tailwindcss" source(none);
+@import "./lineup/lineup.css";
+@import "./work/work.css";
+@import "./org/org.css";
+@import "./record/record.css";
+@import "./contact/contact.css";
+@source "./**/*.tsx";
+
+@font-face {
+  font-family: "Special Gothic";
+  font-weight: 400 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("./fonts/special-gothic.woff2") format("woff2");
+}
+.ah {
+  --green: #2fb457;
+  --lilac: #c9b2ff;
+  --paper: #f6f7f1;
+  --ink: #0e120e;
+  --white: #fff;
+  --gutter: clamp(18px, 3.2vw, 90px);
+  background: var(--green);
+  color: var(--ink);
+  overflow: clip;
+  font-family: "Special Gothic", sans-serif;
+  font-size: clamp(1rem, 1.36vw, 1.55rem);
+  line-height: 1.18;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+.ah ::selection {
+  color: white;
+  background: var(--ink);
+}
+.ah :focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+.ah :where(button, summary) {
+  cursor: pointer;
+}
+:where(.ah picture, .ah img) {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+.ah-display {
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  letter-spacing: -0.018em;
+  word-spacing: 0.028em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.ah-skip {
+  position: fixed;
+  top: -200px;
+  left: 20px;
+  z-index: 99;
+  background: white;
+  padding: 1rem;
+}
+.ah-skip:focus {
+  top: 20px;
+}
+:where(.ah-button, .ah-plate, .ah-tag) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 1;
+  background: white;
+  color: var(--ink);
+}
+:where(.ah-button) {
+  gap: 0.65em;
+  padding: 0.8em 1.1em;
+  transition:
+    background-color 0.22s,
+    color 0.22s,
+    transform 0.22s cubic-bezier(0.22, 0.68, 0.26, 1);
+}
+:where(.ah-button):is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--lilac);
+  transform: rotate(-1.5deg);
+}
+:where(.ah-tag) {
+  padding: 0.52em 0.72em;
+  white-space: nowrap;
+  font-size: clamp(0.92rem, 1.25vw, 1.5rem);
+}
+.ah-roll {
+  display: inline-grid;
+  overflow: clip;
+  line-height: 1.2;
+  text-align: center;
+}
+.ah-roll > span {
+  grid-area: 1/1;
+  transition: transform 0.32s cubic-bezier(0.22, 0.68, 0.26, 1);
+  display: block;
+}
+.ah-roll > :last-child {
+  transform: translateY(105%);
+}
+:where(a, button):is(:hover, :focus-visible) .ah-roll > :first-child {
+  transform: translateY(-105%);
+}
+:where(a, button):is(:hover, :focus-visible) .ah-roll > :last-child {
+  transform: none;
+}
+.ah-edge {
+  position: absolute;
+  z-index: 9;
+  inset: auto 0 calc(100% - 1px);
+  height: min(16vw, 22svh);
+  display: flex;
+  pointer-events: none;
+}
+.ah-edge i {
+  flex: 1;
+  margin-right: -1px;
+  background: var(--ground);
+  transform-origin: bottom;
+}
+.ah-section {
+  position: relative;
+  background: var(--ground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah *,
+  .ah *::after,
+  .ah *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ah-edge {
+    display: none;
+  }
+}

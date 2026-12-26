@@ -1,0 +1,91 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hand {
+  --ah-distance: min(22vw, 33svh);
+  --ah-angle: 12deg;
+  --ah-mirror: 1;
+  position: absolute;
+  left: 0;
+  top: 21%;
+  width: min(46vw, 68svh);
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(var(--ah-mirror)) rotate(var(--ah-angle));
+}
+
+.hand:nth-child(2),
+.hand:nth-child(4) {
+  top: 81%;
+  --ah-angle: -16deg;
+}
+
+.hand:nth-child(3),
+.hand:nth-child(4) {
+  left: 100%;
+  --ah-mirror: -1;
+}
+
+.hand:nth-child(n + 5) {
+  --ah-angle: 84deg;
+  --ah-distance: min(24vw, 32svh);
+  left: 31%;
+  top: 0;
+}
+
+.hand:nth-child(6) {
+  left: 69%;
+  --ah-mirror: -1;
+  --ah-distance: min(22vw, 29svh);
+}
+
+/* Scroll and the repeating reach act on separate elements. */
+.slide {
+  transform: translateX(calc(-112% + (var(--ah-distance) + 12%) * var(--ah-arrive, 1)));
+}
+
+.slide picture,
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide picture {
+    animation: reach 2.6s ease-in-out calc(-0.43s * var(--ah-order)) infinite paused;
+  }
+  .frame[data-reaching] .slide picture {
+    animation-play-state: running;
+  }
+}
+
+@keyframes reach {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3.5%); }
+}
+
+@media (orientation: portrait) {
+  .hand {
+    --ah-distance: 26vw;
+    width: min(66vw, 58svh);
+    top: 22%;
+  }
+  .hand:nth-child(2),
+  .hand:nth-child(4) {
+    top: 80%;
+  }
+  .hand:nth-child(n + 5) {
+    --ah-distance: min(46vw, 28svh);
+    left: 27%;
+  }
+  .hand:nth-child(6) {
+    --ah-distance: min(42vw, 25svh);
+    left: 73%;
+  }
+}

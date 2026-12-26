@@ -1,0 +1,23 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2);font-weight:100 900}
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2);font-weight:100 1000}
+@font-face{font-family:Space;src:url(fonts/space-grotesk.woff2);font-weight:300 700}
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2);font-weight:200 800}
+@font-face{font-family:Pip;src:url(fonts/dynapuff.woff2);font-weight:400 700}
+@font-face{font-family:Anton;src:url(fonts/anton.woff2)}
+@font-face{font-family:Mono;src:url(fonts/space-mono.woff2)}
+*{box-sizing:border-box}
+html,body{margin:0;width:1300px;height:929px;overflow:hidden}
+body{position:relative;font:600 23px/1.2 DM,sans-serif}
+header,footer,nav,.row,.pill,.brand,.icon,.split{display:flex;align-items:center}
+header,footer,.split{justify-content:space-between}
+header,footer,h1,h2,p{position:relative;margin:0}
+header,footer{margin:0 56px}
+footer{position:absolute;left:0;right:0;bottom:0}
+nav{gap:38px}
+.brand{font-size:38px;letter-spacing:-.06em;gap:12px;line-height:1}
+.pill,.icon{justify-content:center;gap:10px;border-radius:200px}
+.pill{padding:14px 28px}
+.icon{width:50px;height:50px}
+svg{display:block}
+small{font:400 17px/1.2 Mono,monospace;text-transform:uppercase;letter-spacing:.04em}

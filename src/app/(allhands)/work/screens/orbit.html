@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Orbit FM</title>
+<link rel="stylesheet" href="art.css">
+<style>
+body{background:#0b0b10;color:#fff;--signal:#daff42;font-family:Archivo}
+header{height:115px;border-bottom:1px solid #fff4}
+.brand{font-size:44px;font-weight:840;letter-spacing:-.07em}
+nav{font-size:22px;font-weight:530;gap:36px}
+nav span{color:var(--signal)}
+.pill{font:400 18px Mono;border:1.5px solid white;padding:11px 22px;gap:14px}
+.dot{width:12px;height:12px;background:var(--signal);border-radius:100%}
+main{position:relative;margin:114px 0 0 57px}
+main small{font-size:21px;display:flex;align-items:center;gap:22px}
+small strong{padding:7px 13px;background:var(--signal);color:#0b0b10;font-size:19px}
+h1{font-size:142px;font-weight:735;line-height:.89;letter-spacing:-.083em;margin:40px 0 0 -7px}
+.play{gap:20px;margin-top:55px;font-size:26px;font-weight:560}
+.play .icon{height:77px;width:77px;background:var(--signal);color:#0b0b10}
+.play i{background:currentColor;width:23px;height:28px;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:6px}
+footer{height:140px;border-top:1px solid #fff5}
+footer small{color:#aaaaaf;display:block;font-size:16px;margin-bottom:7px}
+footer strong{font-size:25px;letter-spacing:-.04em;font-weight:570}
+footer .row{gap:18px}
+footer .icon{border:1px solid #fff6;width:60px;height:60px}
+#sky{position:absolute;inset:0}
+#station{position:absolute;right:58px;bottom:194px;font:400 18px Mono;text-align:right}
+#station em{color:var(--signal);font-style:normal}
+</style>
+<body>
+<canvas id="sky" width="1300" height="929"></canvas>
+<header>
+<div class="brand">
+  <svg width="61" height="61" viewBox="-35 -35 70 70" fill="none" stroke="#daff42" stroke-width="4">
+    <circle r="24"/><ellipse rx="34" ry="11" transform="rotate(-35)"/><circle r="5" fill="#daff42" stroke="none"/>
+  </svg>Orbit FM
+</div>
+<nav><span>Discover</span><div>Stations</div><div>Schedule</div><div>About</div></nav>
+<div class="pill"><div class="dot"></div>ON AIR</div>
+</header>
+<main>
+<small><strong>LIVE NOW</strong>89.2 MHz &nbsp;/&nbsp; TOKYO, JP</small>
+<h1>Tokyo<br>After Dark</h1>
+<div class="row play"><div class="icon"><i></i></div>Tune in
+<svg id="wave" width="260" height="45"></svg>
+</div>
+</main>
+<div id="station">35°41′ N &nbsp;139°41′ E<br><em>23:42 JST</em></div>
+<footer>
+  <div class="row">
+    <svg width="76" height="76" viewBox="-38 -38 76 76" style="background:#daff42">
+      <g fill="#0b0b10"><ellipse rx="10" ry="35" transform="rotate(0)"/><ellipse rx="10" ry="35" transform="rotate(45)"/><ellipse rx="10" ry="35" transform="rotate(90)"/><ellipse rx="10" ry="35" transform="rotate(135)"/></g>
+      <circle r="6" fill="#daff42"/>
+    </svg>
+    <div><small>UP NEXT &nbsp; / &nbsp; 00:00 JST</small><strong>Midnight Signals &nbsp;·&nbsp; Yuki Arai</strong></div>
+  </div>
+  <div class="row">
+    <small style="margin:0 12px 0">01 &nbsp; / &nbsp; 12</small>
+    <div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="white" stroke-width="2.3"><path d="M22 5L12 15 22 25M8 5V25"/></svg></div>
+    <div class="icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="white" stroke-width="2.3"><path d="M8 5L18 15 8 25M22 5V25"/></svg></div>
+  </div>
+</footer>
+<script src="art.js"></script>
+<script>
+const cx=918,cy=443,R=272, ctx=document.getElementById('sky').getContext('2d')
+for(let i=0;i<580;i++){
+  const x=random()*1300,y=random()*680+110
+  if(x<650&&random()<.86)continue
+  ctx.fillStyle='rgba(255,255,255,'+random()*.72+')'
+  ctx.beginPath();ctx.arc(x,y,.4+random()**3*1.1,0,Math.PI*2);ctx.fill()
+}
+let halo=ctx.createRadialGradient(cx,cy,R-2,cx,cy,R+88)
+halo.addColorStop(0,'rgba(255,60,8,.35)');halo.addColorStop(1,'rgba(255,50,5,0)')
+ctx.fillStyle=halo;ctx.fillRect(400,116,900,669)
+function orbit(a,b,phase=0){
+  ctx.save()
+  ctx.translate(cx,cy);ctx.rotate(-.53)
+  for(const [r,h,w,c] of [[420,82,1.8,'#e5e7db'],[447,98,.8,'#fff9'],[392,64,3,'#daff42']]){
+    ctx.beginPath();ctx.ellipse(0,0,r,h,0,a,b)
+    ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()
+  }
+  ctx.fillStyle='#daff42'
+  ctx.beginPath();ctx.arc(420*Math.cos(phase),82*Math.sin(phase),11,0,Math.PI*2);ctx.fill()
+  ctx.restore()
+}
+orbit(Math.PI,2*Math.PI,3.8)
+const surface=ctx.getImageData(cx-R,cy-R,R*2,R*2)
+for(let i=0;i<surface.data.length;i+=4){
+  const u=(i/4)%(2*R)/R-1,v=Math.floor(i/4/(2*R))/R-1
+  const depth=1-u*u-v*v
+  if(depth<=0)continue
+  const z=Math.sqrt(depth)
+  const x=u+z*.55,y=v+z*.22
+  const distort=texture(x*6,y*6)*.6
+  const t=texture(x*5+distort,(y-.35*distort)*10-x*2)
+  const n=texture((x+1)*32,(y+.7)*45)-.5
+  const light=Math.max(0,.52*z-.56*u-.67*v)
+  const glow=(1-z)**3
+  const value=Math.max(0,Math.min(1.2,.14+1.05*Math.pow(light,.63)+glow*.52-.52*t+.44*n+(random()-.5)*.24))
+  surface.data[i+3]=255;surface.data[i]=Math.min(255,16+value*340)
+  surface.data[i+1]=6+value**2.5*158
+  surface.data[i+2]=13+value**2.8*31
+}
+ctx.putImageData(surface,cx-R,cy-R)
+orbit(0,Math.PI,.36)
+for(let i=0;i<49;i++){
+  const h=5+Math.pow(random(),1.1)*34
+  document.getElementById('wave').innerHTML+='<rect x="'+(i*5+12)+'" y="'+(22-h/2)+'" width="2.5" height="'+h+'" fill="#daff42"/>'
+}
+</script>
+</body></html>

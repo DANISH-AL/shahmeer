@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Shoal</title>
+<link rel="stylesheet" href="art.css">
+<style>
+body{color:#fcfcfc;--foam:#b5fff0;background:#084cce;font:500 24px/1.2 Space;letter-spacing:-.04em}
+header{height:113px;border-bottom:1px solid #fff4}
+.brand{font-size:45px;font-weight:690}
+nav{font-size:23px}
+nav span{display:inline-block;color:var(--foam)}
+header .pill{border:1px solid #fff8;font-size:21px;padding:12px 25px}
+main{position:absolute;top:172px;left:56px;right:56px}
+main .split{align-items:flex-end}
+h1{font-size:105px;font-weight:540;line-height:1;letter-spacing:-.055em;margin:8px 0 0 -7px}
+h1 span{display:inline-block;font-size:50px;vertical-align:top;margin:23px;color:var(--foam)}
+h2{font-size:86px;font-weight:440;line-height:1;letter-spacing:-.055em;text-align:right}
+p{font-size:22px;color:#c5defc}
+#tide{position:absolute;top:365px;left:0}
+.now{position:absolute;left:378px;top:408px;display:flex;align-items:center;font-size:21px;gap:12px}
+.now b{display:block;color:#0449c6;background:var(--foam);font-weight:655;padding:5px 13px;border-radius:20px}
+footer{height:150px;border-top:1.5px solid #fff6}
+footer .row{gap:20px}
+footer b{display:block;margin-top:5px;font-weight:500;font-size:32px}
+</style>
+<body>
+<header>
+<div class="brand">
+  <svg width="66" height="48" viewBox="0 0 66 48" fill="none" stroke="#b5fff0" stroke-width="6">
+    <path d="M2 12Q16 0 32 12T64 12M2 25Q16 13 32 25T64 25M2 38Q16 26 32 38T64 38"/>
+  </svg>Shoal
+</div>
+<nav><span>Forecast</span>Saved beaches</nav>
+<div class="pill">Change beach</div>
+</header>
+<main>
+<div class="split">
+  <div><p>St Ives, Cornwall</p><h1>Porthmeor<span>★</span></h1></div>
+  <div><p>Water temperature</p><h2>12.8°C</h2></div>
+</div>
+</main>
+<svg width="1300" height="401" id="tide">
+  <defs>
+    <linearGradient id="depth" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#0ecbe4"/><stop offset="1" stop-color="#084cce"/></linearGradient>
+  </defs>
+  <g id="ticks" fill="#dbf2ff" font-size="19"></g>
+  <path id="water" fill="url(#depth)"/>
+  <g id="contour" fill="none" stroke="#d4ffff" stroke-width="1.5"></g>
+  <path id="crest" stroke="#b5fff0" stroke-width="5" fill="none"/>
+  <g id="marker">
+    <path d="M0 0V266" stroke="#b5fff0" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle r="21" fill="#fff5"/><circle r="11" fill="white"/>
+  </g>
+</svg>
+<div class="now"><b>09:00</b>Rising · 1.8 m</div>
+<footer>
+  <div class="row"><svg width="53" height="52" viewBox="0 0 53 52" fill="none" stroke="#b5fff0" stroke-width="3"><circle cx="26" cy="26" r="13"/><path d="M26 0V8M26 44V52M0 26H8M44 26H52M8 8L14 14M38 38L44 44M8 44L14 38M38 14L44 8"/></svg><div><p>Air temperature</p><b>15°C</b></div></div>
+  <div class="row"><svg width="53" height="52" viewBox="0 0 53 52" fill="none" stroke="#b5fff0" stroke-width="3"><path d="M0 16H26a7 7 0 1 0-7-7M0 26H44a7 7 0 1 0-7-7M0 36H28a7 7 0 1 1-7 7"/></svg><div><p>Wind</p><b>7 mph NW</b></div></div>
+  <div class="row"><svg width="53" height="52" viewBox="0 0 53 52" fill="none" stroke="#b5fff0" stroke-width="3"><path d="M26 31V4L13 17M26 4L39 17M2 42Q8 36 14 42T26 42T38 42T50 42"/></svg><div><p>High tide</p><b>13:25</b></div></div>
+  <div class="row"><svg width="53" height="52" viewBox="0 0 53 52" fill="none" stroke="#b5fff0" stroke-width="3"><path d="M26 4V31L13 18M26 31L39 18M2 42Q8 36 14 42T26 42T38 42T50 42"/></svg><div><p>Low tide</p><b>19:37</b></div></div>
+</footer>
+<script>
+const byId=id=>document.getElementById(id)
+const step=1188/24
+for(let h=0;h<=24;h+=3){
+  const x=56+h*step
+  byId('ticks').innerHTML+='<path d="M'+x+' 19v300" stroke="#fff3" stroke-width="1"/><text x="'+x+'" y="376" text-anchor="middle">'+('0'+h%24).slice(-2)+':00</text>'
+}
+function height(x){return 160-104*Math.cos(((x-56)/step-13.42)*2*Math.PI/12.4)}
+const d='M'+ Array.from({length:651},(_,i)=>[i*2,height(i*2)].join(' ')).join('L')
+byId('water').setAttribute('d',d+'L1300 348H0Z')
+byId('crest').setAttribute('d',d)
+for(let i=1;i<=17;i++){
+  const t=i/18, contour='M'+Array.from({length:326},(_,j)=>{
+    let x=j*4
+    return [x,height(x+t*99)*(1-t)+t*349].join(' ')
+  }).join('L')
+  byId('contour').innerHTML+='<path d="'+contour+'" opacity="'+(1-t)*.68+'"/>'
+}
+const x=56+9*step
+byId('marker').setAttribute('transform','translate('+x+' '+height(x)+')')
+byId('marker').firstElementChild.setAttribute('d','M0 -120V'+(332-height(x)))
+</script>
+</body></html>

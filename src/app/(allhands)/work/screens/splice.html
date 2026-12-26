@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Splice Club</title>
+<link rel="stylesheet" href="art.css">
+<style>
+body{color:#fff7d9;--yellow:#ffe649;background:#14120f;font:500 22px/1.2 DM;letter-spacing:-.03em}
+header{height:110px}
+.brand,h1{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:-.022em}
+.brand{font-size:45px}
+nav span{color:var(--yellow)}
+#film{position:absolute;inset:110px 0 auto}
+main{position:absolute;left:63px;top:284px}
+h1{font-size:198px;letter-spacing:-.04em;line-height:1.04;margin:23px 0 29px -5px}
+main small{font-size:20px;letter-spacing:.065em;display:inline-flex;align-items:center;gap:14px}
+main small b{color:var(--yellow);font-weight:400}
+.watch{display:flex;align-items:center;gap:16px;margin-top:43px;background:var(--yellow);font-weight:710;color:#14120f;padding:18px 31px;width:max-content;font-size:24px}
+.watch i{display:block;width:18px;height:23px;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor}
+footer{height:114px}
+footer .row{gap:13px}
+footer b{font-size:26px;font-weight:610}
+footer small{color:#c3bba5}
+.progress{background:#ffffff40;width:325px;height:4px}
+.progress::before{content:'';display:block;width:25%;background:var(--yellow);height:4px}
+</style>
+<body>
+<header>
+<div class="brand">
+  <svg width="50" height="43" viewBox="0 0 50 43" fill="#ffe649"><path d="M1 0H44L1 20ZM49 43H6L49 23ZM0 26L49 2V17L0 41Z"/></svg>Splice Club
+</div>
+<nav><span>Now showing</span>Archive<span style="color:inherit">Journal</span></nav>
+<div>Sign in</div>
+</header>
+<canvas id="film" width="1300" height="705"></canvas>
+<main>
+<small><b>FILM OF THE WEEK</b> / &nbsp; 16 MIN</small>
+<h1>Red Tide</h1>
+<p>A short film by June Park &nbsp; · &nbsp; 2025</p>
+<div class="watch"><i></i>Watch film</div>
+</main>
+<footer>
+  <div class="row"><small>UP NEXT &nbsp; / &nbsp;</small><b>Silver Lake</b></div>
+  <div class="row"><small>01 &nbsp;</small><div class="progress"></div><small>&nbsp; 04</small></div>
+</footer>
+<script src="art.js"></script>
+<script>
+const ctx=document.querySelector('#film').getContext('2d')
+const image=ctx.createImageData(1300,705)
+function set(i,r,g,b){
+  const n=(random()-.5)*27
+  image.data[i]=r+n;image.data[i+1]=g+n;image.data[i+2]=b+n;image.data[i+3]=255
+}
+for(let y=0;y<705;y++){
+  for(let x=0;x<1300;x++){
+    const i=4*(1300*y+x), dx=x-921,dy=y-294
+    const radius=Math.sqrt(dx*dx+dy*dy)
+    const atmosphere=texture(x/385,y/110,5)
+    let w=Math.max(.02,1.08-radius/600+(atmosphere-.5)*.51)
+    if(radius<161)set(i,255,194+55*atmosphere,85+65*atmosphere)
+    else set(i,Math.min(255,73+288*w),12+74*w*w,13+25*w*w)
+    if(y>=439){
+      const h=y-439
+      const chop=texture(x/(28+h*.18),y/(1.9+h*.004),4)
+      let f=(.76-h/310)*(1-Math.min(.99,Math.abs(dx)/880))
+      const streak=chop+Math.exp(-(dx*dx)/(7780+h*5))*.66-h/510
+      if(streak>.96)set(i,255,170+110*(streak-.96),33)
+      else set(i,Math.max(32,(f+chop-.43)*335),20+f*10,20)
+    }
+  }
+}
+ctx.putImageData(image,0,0)
+function ridge(base,spread,peak,rugged,color){
+  ctx.fillStyle=color;ctx.beginPath()
+  ctx.moveTo(0,base)
+  for(let x=0;x<=1300;x++){
+    let amplitude=Math.max(0,Math.abs((x-peak)/spread))
+    const y=base-(amplitude**1.4)*rugged*(.6+.75*texture(x/140,base))+(texture(x/98,base/40)-.5)*39
+    ctx.lineTo(x,Math.min(base,y))
+  }
+  ctx.lineTo(1300,base);ctx.closePath();ctx.fill()
+}
+ridge(439,570,934,173,'#ab2317')
+ridge(462,460,781,144,'#59181a')
+ridge(520,510,975,213,'#270f11')
+ridge(591,620,786,159,'#120e0f')
+for(let x=0;x<770;x+=3){
+  const w=Math.min(1,Math.pow((790-x)/440,1.2))
+  ctx.fillStyle='rgba(12,9,10,'+w*.48+')';ctx.fillRect(x,0,3,705)
+}
+ctx.strokeStyle='#27180f';ctx.lineWidth=2.2
+for(const [x,y,size] of [[884,271,17],[923,254,12],[904,237,10],[1004,282,7],[776,222,10],[753,213,5]]){
+  ctx.beginPath();ctx.moveTo(x-size,y-4);ctx.quadraticCurveTo(x-3,y-5,x,y+3);ctx.quadraticCurveTo(x+2,y-3,x+size,y-8);ctx.stroke()
+}
+paper(.055)
+</script>
+</body></html>

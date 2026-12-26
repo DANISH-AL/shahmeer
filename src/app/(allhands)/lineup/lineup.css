@@ -1,0 +1,460 @@
+.ah-opening {
+  --exit: 0;
+  --reveal: 0;
+}
+
+.ah-opening[data-live] {
+  height: 325svh;
+}
+
+.ah-stage {
+  --bar: clamp(46px, 3.75vw, 70px);
+  --lift: min(3.35vw, 5.7svh);
+  --feet: 9.5svh;
+  --head: max(28.5svh, calc(13.1vw + var(--bar) + 6svh - var(--lift)));
+  --man: min(calc(100svh - var(--head) - var(--feet)), 48vw);
+  --start: calc(var(--head) + (100svh - var(--head) - var(--feet) - var(--man)) * 0.4);
+  --final: min(75svh, 60vw);
+  --end: calc(91svh - var(--final));
+  --line: min(95vw, 181svh);
+  height: 100svh;
+  isolation: isolate;
+}
+
+.ah-header {
+  --bar: clamp(38px, 3.1vw, 54px);
+  top: 2.8svh;
+  inset-inline: var(--gutter);
+  z-index: 20;
+  font-size: clamp(0.88rem, 1.08vw, 1.25rem);
+  font-weight: 550;
+}
+
+.ah-plate {
+  height: var(--bar);
+  padding-inline: 0.85em;
+}
+.ah-hire {
+  --bar: clamp(38px, 3.1vw, 54px);
+  top: 2.8svh;
+  right: var(--gutter);
+  z-index: 50;
+  height: var(--bar);
+  padding-inline: 0.9em;
+  font-size: clamp(0.88rem, 1.08vw, 1.25rem);
+  background: var(--ink);
+  color: white;
+  outline: 3px solid white;
+}
+
+.ah-plate {
+  gap: 0.72em;
+  padding-left: 0.78em;
+}
+
+.ah-plate svg {
+  width: 1.85em;
+}
+
+.ah-name {
+  font-weight: 680;
+  font-size: 1.13em;
+  letter-spacing: -0.026em;
+}
+
+.ah-count {
+  padding: 0.14em 0 0.14em 0.85em;
+  border-left: 1px solid;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ah-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--bar);
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  padding-inline: 1.15em;
+}
+
+.ah-links a {
+  padding-block: 0.6em;
+}
+
+.ah-links a:hover,
+.ah-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ah-menu {
+  display: none;
+}
+
+.ah-meet,
+.ah-one {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: white;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ah-meet {
+  top: calc(var(--start) + var(--lift) - 0.8em);
+  transform: translateY(calc(-160% * var(--exit)));
+  opacity: calc(1 - var(--exit));
+  font-size: 18.12vw;
+}
+
+.ah-one {
+  top: max(8.5svh, calc(var(--end) - 9svh));
+  font-size: min(10.8vw, 16svh);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: min(24vw, 38svh);
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 70%));
+}
+
+.ah-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ah-person,
+.ah-cardman {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 950/2510;
+  transform-origin: center bottom;
+}
+
+.ah-person {
+  --travel: 0;
+  --tilt: 0deg;
+  --bob: 0px;
+  --x: var(--slot);
+  --y: 0px;
+  pointer-events: auto;
+  z-index: var(--layer);
+  top: var(--start);
+  height: var(--man);
+  transform: translate3d(calc(-50% + var(--x) * var(--line)),
+      calc(var(--y) + (var(--end) - var(--start) + var(--final) - var(--man)) * var(--travel) + var(--bob)),
+      0) rotate(var(--tilt)) scale(calc(1 + (var(--zoom, 1) - 1) * var(--travel)));
+}
+
+.ah-hop {
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.18, 0.9, 0.28, 1.48);
+}
+
+.ah-hop .ah-tag {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, 10%);
+  transition:
+    opacity 0.16s,
+    transform 0.2s;
+}
+
+.ah-opening:not([data-walking]) .ah-person:is(:hover, :focus-visible) .ah-hop {
+  transform: translateY(-3.2%) rotate(-1.5deg);
+}
+
+.ah-opening:not([data-walking]) .ah-person:is(:hover, :focus-visible) .ah-tag {
+  opacity: 1;
+  transform: translate(-50%, -10%) rotate(-4deg);
+}
+
+.ah-opening:not([data-walking]) .ah-person:is(:hover, :focus-visible) {
+  z-index: 10;
+}
+
+.ah-opening[data-walking] .ah-person {
+  pointer-events: none;
+}
+
+.ah-cardman {
+  visibility: hidden;
+  height: var(--final);
+  top: var(--end);
+  transform: translateX(-50%);
+  container-type: inline-size;
+}
+
+.ah-cardman>picture {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ah-cardman strong {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  top: 29.8%;
+  left: 50%;
+  width: 46%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  font-size: 10cqw;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  line-height: 0.95;
+}
+
+.ah-arm {
+  --reach: 0;
+  --angle: 85deg;
+  position: absolute;
+  z-index: 0;
+  pointer-events: auto;
+  left: 50%;
+  top: calc(34% + var(--level) * 3.6%);
+  width: min(25vw, 32svh);
+  transform-origin: 0 50%;
+  transform: translateY(-50%) scaleX(var(--side)) rotate(var(--angle)) scale(var(--reach));
+}
+
+.ah-arm:hover {
+  z-index: 1;
+}
+
+.ah-arm picture {
+  transform-origin: 0 50%;
+  transform: translateY(-8%);
+}
+
+.ah-arm:hover picture {
+  animation: ah-wave 0.9s ease-in-out 1;
+}
+
+@keyframes ah-wave {
+  20% {
+    rotate: -6deg;
+  }
+
+  45% {
+    rotate: 5deg;
+  }
+
+  70% {
+    rotate: -3deg;
+  }
+}
+
+.ah-arm .ah-tag {
+  position: absolute;
+  top: 50%;
+  left: 106%;
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(calc(-1 * var(--angle))) scaleX(var(--side)) translate(calc((var(--side) - 1) * 50%), max(0px, var(--level) * -4svh));
+}
+
+.ah-cue {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--feet);
+  gap: 0.55em;
+  font-weight: 530;
+  font-size: clamp(1rem, 1.2vw, 1.375rem);
+  opacity: calc(1 - var(--exit));
+}
+
+@media (orientation: portrait) {
+  .ah-stage {
+    --line: min(97vw, 57svh);
+    --head: 27svh;
+    --lift: min(5vw, 3.6svh);
+    --feet: 8svh;
+    --man: min(87vw, 40svh);
+    --rows: min(57vw, 25svh);
+    --start: calc(55svh - var(--man) / 2);
+    --final: min(121vw, 60svh);
+    --end: calc(60svh - var(--final) / 2);
+  }
+
+  .ah-person {
+    --x: var(--row-slot);
+    --y: calc(var(--row) * var(--rows));
+    z-index: var(--row-layer);
+  }
+
+  .ah-meet {
+    top: calc(var(--start) - var(--rows) / 2 + var(--lift) - 0.8em);
+  }
+
+  .ah-one {
+    top: calc(var(--end) - 12svh);
+    font-size: min(21vw, 12svh);
+    gap: 0;
+    display: block;
+  }
+
+  .ah-arm {
+    width: min(42vw, 23svh);
+    top: calc(31% + var(--level) * 6%);
+  }
+
+  .ah-arm .ah-tag {
+    left: calc(76% + max(0%, var(--level) * 8%));
+    font-size: clamp(0.85rem, 3.5vw, 1.25rem);
+    padding: 0.37em 0.55em;
+    top: 122%;
+    transform-origin: 0 0;
+    transform: rotate(calc(-1 * var(--angle))) scaleX(var(--side)) translateX(-50%);
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .ah-stage {
+    --start: calc(61.5svh - var(--man) / 2);
+    --rows: min(52vw, 22svh);
+    --man: min(86vw, 39svh);
+  }
+
+  .ah-meet {
+    font-size: min(29vw, 13.5svh);
+    line-height: 0.82;
+    top: calc(var(--start) - var(--rows) / 2 + var(--lift) - 1.57em);
+  }
+
+  .ah-meet span {
+    display: block;
+  }
+}
+
+@media (max-width: 800px) {
+  .ah-header {
+    top: 2.4svh;
+    font-size: 0.94rem;
+  }
+
+  .ah-links {
+    display: none;
+  }
+
+  .ah-menu {
+    display: block;
+    margin-left: auto;
+  }
+
+  .ah-hire {
+    top: 2.4svh;
+    right: calc(var(--gutter) + var(--bar) + 7px);
+    font-size: 0.94rem;
+  }
+
+  .ah-menu summary {
+    list-style: none;
+    width: var(--bar);
+    height: var(--bar);
+    background: white;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .ah-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ah-menu summary i {
+    display: block;
+    height: 2px;
+    width: 20px;
+    background: var(--ink);
+  }
+
+  .ah-menu[open] i:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .ah-menu[open] i:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .ah-menu nav {
+    background: white;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    display: grid;
+    width: 10rem;
+  }
+
+  .ah-menu a {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .ah-header {
+    --bar: 34px;
+    inset-inline: 10px;
+    font-size: 0.72rem;
+  }
+
+  .ah-hire {
+    --bar: 34px;
+    right: calc(10px + var(--bar) + 6px);
+    font-size: 0.72rem;
+    padding-inline: 0.6em;
+    outline-width: 2px;
+  }
+
+  .ah-plate {
+    padding-inline: 0.52em;
+    gap: 0.35em;
+  }
+
+  .ah-count {
+    padding-left: 0.38em;
+  }
+
+  .ah-hire svg {
+    display: none;
+  }
+
+  .ah-plate svg {
+    width: 1.25em;
+  }
+
+  .ah-stage {
+    --bar: 34px;
+  }
+}
+
+@media (max-width: 370px) {
+  .ah-plate svg {
+    display: none;
+  }
+
+  .ah-header {
+    inset-inline: 7px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-opening[data-live] {
+    height: 195svh;
+  }
+
+  .ah-opening:not([data-walking]) .ah-person:is(:hover, :focus-visible) .ah-hop {
+    transform: none;
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Pip</title>
+<link rel="stylesheet" href="art.css">
+<style>
+body{color:#15482a;background:#ffed9a;font-weight:620;letter-spacing:-.03em}
+header{height:123px;z-index:10}
+.brand,h1{font-family:Pip;font-weight:630;letter-spacing:-.018em}
+.brand{font-size:64px;transform:rotate(-5deg);gap:0}
+.brand svg{height:54px;width:55px;transform:translate(1px,-10px)}
+nav{gap:54px}
+header .pill{border:2px solid;padding:15px 26px}
+main{position:absolute;top:241px;left:77px}
+h1{font-size:97px;line-height:1.11;letter-spacing:-.017em}
+main p{font-size:30px;font-weight:510;line-height:1.3;margin:32px 0 42px}
+main .pill{display:inline-flex;font-size:25px;padding:22px 40px;color:#fffddf;background:#15482a}
+#plant{position:absolute;top:110px;left:596px;width:676px;height:698px}
+#border{position:absolute;bottom:-4px;left:0}
+</style>
+<body>
+<header>
+<div class="brand">pip<svg viewBox="0 0 55 54"><path fill="#15482a" d="M7 43Q-3 19 25 11Q30 36 7 43M13 46Q35 16 53 30Q46 51 13 46"/></svg></div>
+<nav><span>Plant guide</span><span>How it works</span><span>About</span></nav>
+<div class="pill">My garden</div>
+</header>
+<main>
+<h1>Thirsty<br>little guys?</h1>
+<p>Meet the plant pal who knows<br>when it’s time to water.</p>
+<div class="pill">Add a plant</div>
+</main>
+<svg id="plant" viewBox="0 0 676 698">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C-61-3-99-31-90-88C-82-127-51-154-39-196C-28-232-1-243 32-217C70-187 94-124 83-71C76-34 46-2 0 0Z" fill="currentColor"/>
+      <g fill="none" stroke="#15482a" stroke-width="5" stroke-linecap="round">
+        <path d="M0 0Q-25-94 8-189M-7-60Q12-109 48-121M-8-83Q-32-106-33-135M-3-135Q5-156 30-164"/>
+      </g>
+    </g>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 0H28V28H0ZM28 28H56V56H28Z" fill="#ff8453"/></pattern>
+    <path id="star" d="M0-29Q6-6 28 0Q5 6 0 29Q-6 6-28 0Q-7-6 0-29Z"/>
+  </defs>
+  <ellipse cx="339" cy="635" rx="202" ry="25" fill="#efb44b"/>
+  <g stroke="#15482a" stroke-width="12" stroke-linecap="round" fill="none"><path d="M339 465Q301 300 400 179M320 452Q314 299 192 179M329 439Q388 310 521 322M301 433Q259 360 142 349M360 463Q448 408 501 430"/></g>
+  <use href="#leaf" transform="translate(296 319) rotate(-35) scale(1.15)" color="#12a255"/>
+  <use href="#leaf" transform="translate(346 260) rotate(21) scale(1.14)" color="#57bc4c"/>
+  <use href="#leaf" transform="translate(426 341) rotate(49) scale(.96)" color="#159454"/>
+  <use href="#leaf" transform="translate(253 388) rotate(-69) scale(.92)" color="#64c451"/>
+  <use href="#leaf" transform="translate(394 442) rotate(100) scale(.78)" color="#52b52c"/>
+  <use href="#leaf" transform="translate(315 417) rotate(-18) scale(.88)" color="#087e44"/>
+  <g transform="rotate(4 317 526)">
+    <path d="M172 436H499L466 591Q460 637 410 637H259Q214 637 205 591Z" fill="#ff693d"/>
+    <path d="M172 436H499L466 591Q460 637 410 637H259Q214 637 205 591Z" fill="url(#grid)"/>
+    <rect x="148" y="414" width="370" height="70" rx="24" fill="#f25727"/>
+    <path d="M183 484H489L486 495H185Z" fill="#dd491d"/>
+    <g fill="#15291a"><ellipse cx="286" cy="537" rx="10" ry="20"/><ellipse cx="372" cy="537" rx="10" ry="20"/></g>
+    <path d="M303 561Q327 596 353 561" fill="none" stroke="#15291a" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#f8aebd"><ellipse cx="250" cy="557" rx="20" ry="10"/><ellipse cx="410" cy="557" rx="20" ry="10"/></g>
+  </g>
+  <g fill="#15482a"><use href="#star" transform="translate(77 157)"/><use href="#star" transform="translate(573 85) scale(.78)"/><use href="#star" transform="translate(592 536) scale(1.1)"/><use href="#star" transform="translate(99 554) scale(.64)"/></g>
+</svg>
+<svg width="1300" height="100" id="border"></svg>
+<script src="art.js"></script>
+<script>
+document.getElementById('border').innerHTML=Array.from({length:14},(_,i)=>'<circle cx="'+i*100+'" cy="84" r="73" fill="#15482a"/>').join('')
+paper(.025)
+</script>
+</body></html>
