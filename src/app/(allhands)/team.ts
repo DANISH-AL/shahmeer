@@ -36,10 +36,10 @@ export const team = [
   },
   {
     id: "tv",
-    name: "Video",
-    role: "Media & CDN optimizer",
+    name: "Backend",
+    role: "Backend & API developer",
     prop: "a television",
-    tools: ["Cloudinary", "ImageKit CDN", "Image Optimization"],
+    tools: ["Node.js", "Express.js", "Next.js API Routes", "Cloudinary", "ImageKit CDN"],
   },
 ] as const;
 export type Department = (typeof team)[number]["id"];
