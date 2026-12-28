@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { firstName, profile } from "../profile";
 import { Roll } from "../Roll";
 
@@ -23,6 +26,19 @@ function Navigation() {
 }
 
 export function Header({ count }: { count: number }) {
+  const [inContact, setInContact] = useState(false);
+
+  useEffect(() => {
+    const contact = document.getElementById("contact");
+    if (!contact) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInContact(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    observer.observe(contact);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <header className="ah-header absolute flex items-center justify-between">
@@ -69,7 +85,13 @@ export function Header({ count }: { count: number }) {
           </nav>
         </details>
       </header>
-      <a className="ah-button ah-hire fixed" href="#contact">
+      <a
+        className="ah-button ah-hire fixed"
+        href="#contact"
+        data-hidden={inContact ? "true" : undefined}
+        aria-hidden={inContact || undefined}
+        tabIndex={inContact ? -1 : undefined}
+      >
         <Roll admit={`It’s just ${firstName}`}>Hire the team</Roll>
         <svg
           viewBox="0 0 26 24"

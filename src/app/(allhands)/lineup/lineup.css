@@ -45,6 +45,16 @@
   background: var(--ink);
   color: white;
   outline: 3px solid white;
+  transition:
+    opacity 0.25s,
+    background-color 0.22s,
+    color 0.22s,
+    transform 0.22s cubic-bezier(0.22, 0.68, 0.26, 1);
+}
+.ah-hire[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
 }
 
 .ah-plate {
