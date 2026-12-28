@@ -19,7 +19,9 @@ export function Cutout({
     armHeight[file.slice(4) as keyof typeof armHeight];
   const revision = file === "man-auto" || file === "arm-auto" || file === "man-search"
     ? "robot-glass-1"
-    : "jacket-card";
+    : file === "man-tv" || file === "arm-tv"
+      ? "backend-api-1"
+      : "jacket-card";
   const url = (width: number, ext: string) =>
     `/templates/allhands/${file}-${width}.${ext}?v=${revision}`;
   const srcSet = (ext: string) => widths.map(w => `${url(w, ext)} ${w}w`).join(", ");

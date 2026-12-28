@@ -12,7 +12,7 @@ const jobs: [string, string, string, Department][] = [
   ["2025–Now", "MERN Blog Platform", "React, Node.js & Redux Toolkit", "auto"],
   ["2024–Now", "Frontend & UI", "React, Tailwind & Dark Mode", "design"],
   ["2024–Now", "API & AI Integration", "REST APIs & Next.js Routes", "ai"],
-  ["2024–Now", "Media Optimization", "Cloudinary & ImageKit CDN", "tv"],
+  ["2024–Now", "Backend & REST APIs", "Node.js, Express & Next.js", "tv"],
   ["2024–28", "BS Software Engineering", "KFUEIT, Rahim Yar Khan", "dev"],
 ];
 

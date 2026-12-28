@@ -38,7 +38,7 @@ export const team = [
     id: "tv",
     name: "Backend",
     role: "Backend & API developer",
-    prop: "a television",
+    prop: "a yellow API keycap",
     tools: ["Node.js", "Express.js", "Next.js API Routes", "Cloudinary", "ImageKit CDN"],
   },
 ] as const;

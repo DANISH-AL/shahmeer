@@ -39,7 +39,9 @@ export function Photo({
   }
   const revision = file === "man-auto" || file === "arm-auto" || file === "man-search"
     ? "robot-glass-1"
-    : "jacket-card";
+    : file === "man-tv" || file === "arm-tv"
+      ? "backend-api-1"
+      : "jacket-card";
   function set(format: string) {
     return widths.map((w) => `${base}-${w}.${format}?v=${revision} ${w}w`).join(", ");
   }

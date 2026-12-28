@@ -5,7 +5,7 @@ import { Cutout, toolOrder } from "./Cutout";
 import { toolFrame } from "./fan";
 import styles from "./HandFan.module.css";
 
-const descriptions = ["paintbrush", "laptop", "orange wind-up robot", "magnifying glass", "robot", "clapperboard"];
+const descriptions = ["paintbrush", "laptop", "orange wind-up robot", "magnifying glass", "robot", "yellow API keycap"];
 const settled = toolFrame(1);
 
 function wave(button: HTMLButtonElement) {
