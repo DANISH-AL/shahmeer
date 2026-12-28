@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { profile, firstName } from "../../profile";
 import { team } from "../../team";
 import { Motion } from "../../motion";
+import { HireButton } from "../../lineup/Header";
 import { Lineup } from "../../lineup/Lineup";
 import { Work } from "../../work/Work";
 import { Org } from "../../org/Org";
@@ -35,6 +36,7 @@ export default function AllHands() {
         Skip to work
       </a>
       <Motion />
+      <HireButton />
       <Lineup />
       <Work />
       <Org />
